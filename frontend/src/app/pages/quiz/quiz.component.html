@@ -1,0 +1,36 @@
+<div class="quiz-page" *ngIf="!loading && quiz">
+  <div class="quiz-header">
+    <h1>{{ quiz.title }}</h1>
+    <span class="pass-info">Bestehensgrenze: {{ quiz.pass_score }}%</span>
+  </div>
+
+  <div class="result-card" *ngIf="result">
+    <div class="result-icon">{{ result.passed ? '🎉' : '😔' }}</div>
+    <div class="result-score" [class.passed]="result.passed" [class.failed]="!result.passed">
+      {{ result.score }}%
+    </div>
+    <p>{{ result.correct }}/{{ result.total }} richtige Antworten</p>
+    <p class="result-status">{{ result.passed ? 'Herzlichen Glückwunsch, bestanden!' : 'Bitte versuchen Sie es erneut.' }}</p>
+    <a routerLink="/courses" class="btn-back">← Zurück zu den Kursen</a>
+  </div>
+
+  <div class="questions" *ngIf="!result">
+    <div class="question-card" *ngFor="let question of quiz.questions; let i = index">
+      <div class="question-num">Frage {{ i + 1 }}</div>
+      <p class="question-text">{{ question.text }}</p>
+      <div class="choices">
+        <div class="choice" *ngFor="let choice of question.choices"
+          [class.selected]="answers[question.id] === choice.id"
+          (click)="selectAnswer(question.id, choice.id)">
+          {{ choice.text }}
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-submit" (click)="submit()" [disabled]="!allAnswered() || submitting">
+      {{ submitting ? 'Wird gesendet...' : 'Quiz abschließen' }}
+    </button>
+    <p class="hint" *ngIf="!allAnswered()">Bitte alle Fragen beantworten</p>
+  </div>
+</div>
+<div class="loading" *ngIf="loading">Wird geladen...</div>

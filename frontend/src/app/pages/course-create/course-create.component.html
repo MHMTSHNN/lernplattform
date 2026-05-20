@@ -1,0 +1,60 @@
+<div class="create-page">
+  <div class="create-card">
+    <div class="card-header">
+      <a routerLink="/courses" class="back-link">← Zurück zu den Kursen</a>
+      <h1>Neuen Kurs erstellen</h1>
+    </div>
+
+    <div class="success-msg" *ngIf="success">
+      ✅ Kurs wurde erstellt! Sie werden weitergeleitet...
+    </div>
+
+    <div class="error-msg" *ngIf="error">{{ error }}</div>
+
+    <div class="form-group">
+      <label>Kursname *</label>
+      <input type="text" [(ngModel)]="form.title" (ngModelChange)="generateSlug()" placeholder="z.B. Grundlagen der Anatomie" />
+    </div>
+
+    <div class="form-group">
+      <label>Slug (URL) *</label>
+      <input type="text" [(ngModel)]="form.slug" placeholder="grundlagen-der-anatomie" />
+      <small>Wird automatisch generiert</small>
+    </div>
+
+    <div class="form-group">
+      <label>Beschreibung *</label>
+      <textarea [(ngModel)]="form.description" rows="4" placeholder="Kurzbeschreibung des Kurses..."></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Kategorie</label>
+        <select [(ngModel)]="form.category">
+          <option value="">Bitte wählen...</option>
+          <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.icon }} {{ cat.name }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Niveau</label>
+        <select [(ngModel)]="form.level">
+          <option value="beginner">Anfänger</option>
+          <option value="intermediate">Mittelstufe</option>
+          <option value="advanced">Fortgeschritten</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label>
+        <input type="checkbox" [(ngModel)]="form.is_published" />
+        Sofort veröffentlichen
+      </label>
+    </div>
+
+    <button class="btn-submit" (click)="submit()" [disabled]="loading || !form.title || !form.description">
+      {{ loading ? 'Wird erstellt...' : 'Kurs erstellen' }}
+    </button>
+  </div>
+</div>

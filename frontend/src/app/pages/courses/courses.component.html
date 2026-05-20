@@ -1,0 +1,35 @@
+<div class="courses-page">
+  <div class="page-header">
+    <h1>Kurse</h1>
+    <p>Willkommen auf der medizinischen Lernplattform</p>
+  </div>
+
+  <div class="filters">
+    <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="loadCourses()" placeholder="🔍 Kurs suchen..." class="search-input" />
+    <select [(ngModel)]="selectedCategory" (ngModelChange)="loadCourses()" class="category-select">
+      <option value="">Alle Kategorien</option>
+      <option *ngFor="let cat of categories" [value]="cat.slug">{{ cat.icon }} {{ cat.name }}</option>
+    </select>
+  </div>
+
+  <div class="loading" *ngIf="loading">Wird geladen...</div>
+  <div class="empty" *ngIf="!loading && courses.length === 0">Keine Kurse gefunden.</div>
+
+  <div class="courses-grid" *ngIf="!loading">
+    <div class="course-card" *ngFor="let course of courses" [routerLink]="['/courses', course.slug]">
+      <div class="course-thumb">{{ course.category?.icon || '📚' }}</div>
+      <div class="course-body">
+        <span class="level-badge level-{{course.level}}">{{ getLevelLabel(course.level) }}</span>
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.description | slice:0:100 }}...</p>
+        <div class="course-meta">
+          <span>📖 {{ course.total_lessons }} Lektionen</span>
+          <span>⏱ {{ course.total_duration }} Min.</span>
+        </div>
+        <div class="course-instructor">
+          <span>👨‍🏫 {{ course.instructor?.first_name || course.instructor?.username }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

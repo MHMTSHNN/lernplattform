@@ -1,0 +1,14 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 56px;
+  background: #1B4D3E;
+  color: white;
+}
+.logo { font-size: 18px; font-weight: 600; }
+.nav-links a { color: #9FE1CB; text-decoration: none; margin-right: 1rem; }
+.nav-links a.active { color: white; font-weight: 600; }
+.btn-logout { background: transparent; border: 1px solid #5DCAA5; color: #9FE1CB; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+.btn-logout:hover { background: #5DCAA5; color: #04342C; }

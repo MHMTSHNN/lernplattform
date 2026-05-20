@@ -1,0 +1,21 @@
+.quiz-page { max-width: 700px; margin: 0 auto; padding: 2rem 1.5rem; }
+.quiz-header { margin-bottom: 1.5rem; }
+.quiz-header h1 { font-size: 22px; font-weight: 600; color: #1B4D3E; margin: 0 0 6px; }
+.pass-info { font-size: 13px; color: #888; }
+.result-card { background: white; border-radius: 12px; padding: 2.5rem; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+.result-icon { font-size: 56px; margin-bottom: 0.5rem; }
+.result-score { font-size: 56px; font-weight: 700; margin-bottom: 0.5rem; }
+.result-score.passed { color: #1D9E75; }
+.result-score.failed { color: #e53e3e; }
+.result-status { font-size: 16px; font-weight: 500; margin: 0 0 1.5rem; }
+.btn-back { background: #1B4D3E; color: white; text-decoration: none; padding: 10px 24px; border-radius: 8px; font-size: 14px; }
+.question-card { background: white; border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+.question-num { font-size: 12px; font-weight: 500; color: #888; margin-bottom: 6px; }
+.question-text { font-size: 15px; font-weight: 500; color: #1a1a1a; margin: 0 0 1rem; }
+.choice { padding: 10px 14px; border: 1.5px solid #e0e0e0; border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 14px; transition: all 0.15s; }
+.choice:hover { border-color: #1D9E75; background: #f0f7f4; }
+.choice.selected { border-color: #1B4D3E; background: #E1F5EE; color: #085041; font-weight: 500; }
+.btn-submit { width: 100%; padding: 14px; background: #1B4D3E; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 0.5rem; }
+.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+.hint { text-align: center; font-size: 13px; color: #888; margin-top: 8px; }
+.loading { text-align: center; padding: 3rem; color: #888; }

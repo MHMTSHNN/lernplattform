@@ -1,0 +1,22 @@
+.courses-page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+.page-header { margin-bottom: 1.5rem; }
+.page-header h1 { font-size: 26px; font-weight: 600; color: #1B4D3E; margin: 0 0 4px; }
+.page-header p { color: #888; margin: 0; }
+.filters { display: flex; gap: 12px; margin-bottom: 1.5rem; }
+.search-input { flex: 1; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; outline: none; }
+.search-input:focus { border-color: #1D9E75; }
+.category-select { padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; outline: none; }
+.courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.course-card { background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); cursor: pointer; overflow: hidden; transition: transform 0.2s; }
+.course-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+.course-thumb { background: #f0f7f4; text-align: center; font-size: 52px; padding: 1.5rem; }
+.course-body { padding: 1.25rem; }
+.level-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; }
+.level-beginner { background: #E1F5EE; color: #085041; }
+.level-intermediate { background: #EEF2FF; color: #3730A3; }
+.level-advanced { background: #FEF3C7; color: #92400E; }
+h3 { font-size: 16px; font-weight: 600; color: #1a1a1a; margin: 8px 0; }
+p { font-size: 13px; color: #666; margin: 0 0 12px; line-height: 1.5; }
+.course-meta { display: flex; gap: 12px; font-size: 13px; color: #555; margin-bottom: 8px; }
+.course-instructor { font-size: 13px; color: #888; }
+.loading, .empty { text-align: center; padding: 3rem; color: #888; }

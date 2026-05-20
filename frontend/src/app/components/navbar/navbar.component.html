@@ -1,0 +1,10 @@
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="logo">🏥 Lernplattform</span>
+  </div>
+  <div class="nav-links">
+    <a routerLink="/courses" routerLinkActive="active">Kurse</a>
+    <a routerLink="/courses/create" routerLinkActive="active">+ Kurs erstellen</a>
+  </div>
+  <button class="btn-logout" (click)="auth.logout()">Abmelden</button>
+</nav>

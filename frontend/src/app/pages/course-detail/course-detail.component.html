@@ -1,0 +1,52 @@
+<div class="detail-page" *ngIf="!loading && course">
+  <div class="course-header">
+    <div class="header-emoji">{{ course.category?.icon || '📚' }}</div>
+    <div class="header-info">
+      <span class="category-tag">{{ course.category?.name }}</span>
+      <h1>{{ course.title }}</h1>
+      <p>{{ course.description }}</p>
+      <div class="meta">
+        <span>📖 {{ course.total_lessons }} Lektionen</span>
+        <span>⏱ {{ course.total_duration }} Min.</span>
+        <span>👨‍🏫 {{ course.instructor?.username }}</span>
+      </div>
+    </div>
+    <div class="header-action">
+      <div class="progress-box" *ngIf="progress">
+        <div class="progress-pct">{{ progress.percentage }}%</div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="progress.percentage"></div>
+        </div>
+        <p>{{ progress.completed }}/{{ progress.total_lessons }} Lektionen abgeschlossen</p>
+      </div>
+      <button class="btn-enroll" *ngIf="!enrolled" (click)="enroll()">Kurs belegen</button>
+      <span class="enrolled-badge" *ngIf="enrolled">✅ Eingeschrieben</span>
+    </div>
+  </div>
+
+  <div class="modules-section">
+    <h2>Kursinhalt</h2>
+    <div class="module" *ngFor="let module of course.modules">
+      <div class="module-header">
+        <h3>{{ module.title }}</h3>
+        <span>{{ module.lessons?.length }} Lektionen</span>
+      </div>
+      <div class="lessons">
+        <div class="lesson" *ngFor="let lesson of module.lessons">
+          <div class="lesson-info">
+            <span class="lesson-icon">{{ lesson.lesson_type === 'video' ? '🎬' : '📄' }}</span>
+            <span class="lesson-title">{{ lesson.title }}</span>
+            <span class="free-badge" *ngIf="lesson.is_free_preview">Kostenlos</span>
+          </div>
+          <div class="lesson-right">
+            <span class="duration">{{ lesson.duration_minutes }} Min.</span>
+            <button class="btn-complete" *ngIf="enrolled && !completedLessons.has(lesson.id)" (click)="completeLesson(lesson.id)">Abschließen</button>
+            <span class="completed" *ngIf="completedLessons.has(lesson.id)">✅</span>
+            <a *ngIf="lesson.quiz" [routerLink]="['/quiz', lesson.quiz]" class="btn-quiz">Quiz →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="loading" *ngIf="loading">Wird geladen...</div>
